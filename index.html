@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Krishna Sweets | Taste the Tradition, Made with Love | Authentic Indian Delicacies</title>
+  <meta name="description" content="Order authentic Indian sweets, pure desi ghee Mysore Pak, Kaju Katli, Bengali Rasgulla, and crispy savouries online from Sri Krishna Sweets. Fast, temperature-controlled delivery across India." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🍯</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-item">
+        <span>✨ <strong>Diwali Festive Offer:</strong> Flat 20% OFF on all signature gift hampers! Use code:</span>
+        <span class="announcement-code">KRISHNA20</span>
+      </div>
+      <div class="announcement-item">
+        <span>🚚 <strong>Free Express Delivery</strong> on orders above ₹499 across India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="container navbar-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo-link" id="brand-logo">
+        <div class="brand-logo-icon">🪔</div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">Sri Krishna Sweets</span>
+          <span class="brand-tagline">Since 1948 • Pure Desi Ghee</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav-menu" id="main-nav-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#catalog-section" class="nav-link" onclick="App.setCategoryFilter('traditional')">Sweets</a>
+        <a href="#catalog-section" class="nav-link" onclick="App.setCategoryFilter('savouries')">Snacks</a>
+        <a href="#catalog-section" class="nav-link" onclick="App.setCategoryFilter('cakes')">Cakes</a>
+        <a href="#custom-box-section" class="nav-link">Custom Box</a>
+        <a href="#catalog-section" class="nav-link" onclick="App.setCategoryFilter('giftboxes')">Combos</a>
+        <a href="#why-choose-us" class="nav-link">About</a>
+        <a href="#site-footer" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" title="Search Sweets" onclick="App.scrollToCatalog(); document.getElementById('catalog-search-input').focus();" id="nav-search-btn">
+          🔍
+        </button>
+
+        <button type="button" class="icon-btn" title="Cart" onclick="UI.openCartDrawer();" id="nav-cart-btn">
+          🛒
+          <span class="icon-badge cart-badge-count" style="display: none;">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-accent"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-pill">
+          <span>✨</span> Handcrafted Daily in Pure Desi Ghee
+        </div>
+        <h1 class="hero-heading">
+          Taste the Tradition, <span>Made with Love</span>
+        </h1>
+        <p class="hero-subtitle">
+          Experience the authentic royal melt-in-mouth heritage of South India's most celebrated sweets and savouries, prepared with pure farm-fresh cow ghee and century-old recipes.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-lg" onclick="App.scrollToCatalog();" id="hero-shop-now-btn">
+            🛍️ Shop Now
+          </button>
+          <button class="btn btn-gold btn-lg" onclick="App.scrollToCustomBox();" id="hero-custom-box-btn">
+            🎁 Build Custom Box
+          </button>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <span class="highlight-value">75+ Years</span>
+            <span class="highlight-label">Artisanal Heritage</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-value">100% Pure</span>
+            <span class="highlight-label">Fresh Cow Ghee</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-value">1.5M+</span>
+            <span class="highlight-label">Happy Families</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Image Showcase -->
+      <div class="hero-media-wrapper">
+        <div class="hero-card-main">
+          <img src="https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?q=80&w=800&auto=format&fit=crop" alt="Sri Krishna Sweets Royal Ghee Mysore Pak and Motichoor Laddu" />
+        </div>
+
+        <!-- Floating Badge Top Left -->
+        <div class="floating-badge badge-top-left">
+          <div class="floating-icon">🍯</div>
+          <div class="floating-text">
+            <strong>Signature Mysore Pak</strong>
+            <span>World-famous melt-in-mouth</span>
+          </div>
+        </div>
+
+        <!-- Floating Badge Bottom Right -->
+        <div class="floating-badge badge-bottom-right">
+          <div class="floating-icon">🌱</div>
+          <div class="floating-text">
+            <strong>100% Pure Vegetarian</strong>
+            <span>Zero artificial preservatives</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="categories-section" id="categories-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Curated Collections</div>
+        <h2 class="section-title">Explore Our Royal Categories</h2>
+        <div class="ornament-divider">🪔</div>
+        <p class="section-subtitle">From traditional ghee delicacies and rich dry fruit sweets to crispy savouries and luxury gift boxes.</p>
+      </div>
+
+      <div class="categories-grid" id="categories-container">
+        <!-- Rendered dynamically by UI.renderCategories -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Best-Selling Products Showcase -->
+  <section class="products-section" id="bestsellers-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Most Loved Delicacies</div>
+        <h2 class="section-title">Sri Krishna Sweets Bestsellers</h2>
+        <div class="ornament-divider">🪔</div>
+        <p class="section-subtitle">Our most iconic sweets relished by millions of families across the globe.</p>
+      </div>
+
+      <div class="products-grid" id="bestsellers-grid">
+        <!-- Rendered dynamically by UI.renderBestSellers -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive "Make Your Own Assorted Sweet Box" Feature -->
+  <section class="custom-box-section" id="custom-box-section">
+    <div class="container custom-box-grid">
+      <div class="custom-box-preview">
+        <div class="section-tag" style="background: rgba(232, 193, 112, 0.2); color: var(--color-gold-light); border-color: rgba(232, 193, 112, 0.4);">
+          Custom Gift Box Builder
+        </div>
+        <h2 style="color: #FFFDF7; font-size: 2rem; margin: 0.5rem 0 0.25rem 0;">Make Your Own 1kg Box</h2>
+        <p style="color: #E8DDCA; font-size: 0.9rem;" id="box-fill-status-text">Pick 4 of your favorite sweets (250g each)</p>
+
+        <!-- 4 Visual Box Slots -->
+        <div class="box-slots-grid" id="box-slots-container">
+          <!-- Rendered dynamically by UI.renderCustomBoxBuilder -->
+        </div>
+
+        <div style="font-size: 1.5rem; font-family: var(--font-heading); color: var(--color-gold-light); font-weight: 700; margin-bottom: 1rem;">
+          Special Box Price: ₹899 <span style="font-size: 0.9rem; text-decoration: line-through; color: rgba(255,255,255,0.6);">₹1,150</span>
+        </div>
+
+        <button type="button" class="btn btn-gold btn-lg" id="add-custom-box-btn" onclick="App.handleAddCustomBoxToCart()" style="width: 100%;">
+          Select 4 Sweets to Complete Box
+        </button>
+      </div>
+
+      <div class="custom-box-selector-side">
+        <h3 style="color: #FFFDF7; font-size: 1.6rem; margin-bottom: 0.5rem;">Select Sweets for Your Box</h3>
+        <p style="color: #DDD4CB; font-size: 0.95rem; margin-bottom: 1.5rem;">
+          Click any sweet below to fill an empty 250g slot in your royal celebration keepsake gift box.
+        </p>
+
+        <div class="custom-sweets-picker-list" id="box-sweets-picker">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Product Listing / Catalog -->
+  <section class="products-section" id="catalog-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Handcrafted Catalogue</div>
+        <h2 class="section-title">All Sweets, Savouries & Delights</h2>
+        <div class="ornament-divider">🪔</div>
+        <p class="section-subtitle">Filter by category, search your favorite taste, or select pack sizes.</p>
+      </div>
+
+      <!-- Filter and Control Bar -->
+      <div class="filter-bar-container">
+        <div class="filter-left-group">
+          <!-- Search Input -->
+          <div class="filter-search-box">
+            <span class="filter-search-icon">🔍</span>
+            <input type="text" id="catalog-search-input" class="filter-search-input" placeholder="Search sweets, ingredients, snacks..." />
+          </div>
+
+          <!-- Dietary Select -->
+          <select id="catalog-dietary-select" class="filter-select">
+            <option value="all">All Diets (100% Veg)</option>
+            <option value="Pure Ghee">Pure Desi Ghee</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+            <option value="Vegan">Vegan Savouries</option>
+          </select>
+
+          <!-- Price Range Slider -->
+          <div class="price-filter-wrap">
+            <span>Max Price:</span>
+            <input type="range" id="catalog-price-slider" class="price-range-slider" min="100" max="1500" step="50" value="1500" />
+            <strong id="price-slider-val" style="color: var(--color-primary-dark); font-weight: 700;">₹1500</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <span class="filter-stats-text" id="catalog-stats-text">Showing 18 Delicacies</span>
+
+          <!-- Sort Select -->
+          <select id="catalog-sort-select" class="filter-select">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Rendered dynamically by UI.renderProductsCatalog -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section with Countdown -->
+  <section class="special-offers-section" id="special-offers">
+    <div class="container">
+      <div class="festive-banner-card">
+        <div>
+          <div class="section-tag" style="background: rgba(139, 17, 26, 0.12); color: var(--color-primary);">
+            Limited Festive Deal
+          </div>
+          <h2 style="font-size: 2.2rem; color: var(--color-primary-dark); margin: 0.5rem 0;">
+            Grand Celebration Festival Hamper
+          </h2>
+          <p style="color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.6;">
+            Includes 500g Ghee Mysore Pak, 500g Silver Leaf Kaju Katli, 250g Spicy Madras Mixture & Butter Murukku with complimentary greeting card.
+          </p>
+
+          <div class="countdown-timer-wrap">
+            <div class="timer-box">
+              <div class="timer-val" id="timer-days">02</div>
+              <div class="timer-unit">Days</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-hours">14</div>
+              <div class="timer-unit">Hours</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-mins">35</div>
+              <div class="timer-unit">Mins</div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-val" id="timer-secs">42</div>
+              <div class="timer-unit">Secs</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-lg" onclick="App.handleBuyNow('sks-016', this)">
+              Claim Offer at ₹999 <span style="text-decoration: line-through; opacity: 0.7; font-size: 0.85rem; margin-left: 0.35rem;">₹1,350</span>
+            </button>
+            <span style="font-size: 0.85rem; color: var(--color-veg); font-weight: 700;">✓ In Stock for Instant Dispatch</span>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop" alt="Festive Gift Box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 4px solid #FFFFFF; max-height: 340px; width: 100%; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- "Why Choose Us?" Section -->
+  <section class="why-us-section" id="why-choose-us">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">The Sri Krishna Promise</div>
+        <h2 class="section-title">Why Choose Sri Krishna Sweets?</h2>
+        <div class="ornament-divider">🪔</div>
+        <p class="section-subtitle">Seven decades of relentless commitment to purity, traditional taste, and hygienic mastercraft.</p>
+      </div>
+
+      <div class="features-grid" id="why-choose-us-grid">
+        <!-- Rendered dynamically by UI.renderWhyChooseUs -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials & Reviews -->
+  <section class="reviews-section" id="reviews-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Loved Across Generations</div>
+        <h2 class="section-title">Sweet Words from Our Customers</h2>
+        <div class="ornament-divider">🪔</div>
+        <p class="section-subtitle">Read real verified stories from sweet connoisseurs across the country.</p>
+      </div>
+
+      <div class="reviews-grid" id="reviews-grid">
+        <!-- Rendered dynamically by UI.renderReviews -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand Info -->
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <span style="font-size: 2rem;">🪔</span>
+            <h3 style="margin-bottom: 0;">Sri Krishna Sweets</h3>
+          </div>
+          <p>
+            Pioneers of pure ghee delicacies and authentic traditional Indian sweets since 1948. Handcrafted with reverence, high hygiene, and delivered fresh to sweet lovers worldwide.
+          </p>
+          <div style="display: flex; gap: 0.75rem;">
+            <span style="font-size: 1.35rem; cursor: pointer; color: var(--color-gold);">📷</span>
+            <span style="font-size: 1.35rem; cursor: pointer; color: var(--color-gold);">📘</span>
+            <span style="font-size: 1.35rem; cursor: pointer; color: var(--color-gold);">🐦</span>
+            <span style="font-size: 1.35rem; cursor: pointer; color: var(--color-gold);">▶️</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#catalog-section" onclick="App.setCategoryFilter('traditional')">Traditional Sweets</a></li>
+            <li><a href="#catalog-section" onclick="App.setCategoryFilter('savouries')">South Indian Savouries</a></li>
+            <li><a href="#custom-box-section">Custom Gift Box</a></li>
+            <li><a href="#catalog-section" onclick="App.setCategoryFilter('giftboxes')">Corporate & Festive Combos</a></li>
+            <li><a href="#why-choose-us">Our Purity Heritage</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Flagship Outlets -->
+        <div>
+          <h4 class="footer-col-title">Flagship Stores</h4>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <div>
+              <strong>Coimbatore (HQ):</strong><br />
+              RS Puram, Mettupalayam Rd
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <div>
+              <strong>Chennai:</strong><br />
+              Usman Road, T. Nagar
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <div>
+              <strong>Bangalore:</strong><br />
+              100ft Road, Indiranagar
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <div>
+              <strong>Helpline:</strong> 1800-425-7890 (Toll Free)
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Newsletter & Hours -->
+        <div>
+          <h4 class="footer-col-title">Sweet Club & Updates</h4>
+          <p style="font-size: 0.875rem; color: #A99C90; margin-bottom: 0.75rem;">
+            Subscribe for exclusive festive discount coupons and secret seasonal delicacies.
+          </p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); UI.showToast('Thank you for subscribing to Sri Krishna Sweets Club!', 'gold', '🎁'); this.reset();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-gold btn-sm">Join</button>
+          </form>
+          <div style="margin-top: 1.5rem; font-size: 0.85rem; color: #DDD4CB;">
+            🕒 <strong>Store Timings:</strong> 8:00 AM – 10:00 PM (All 7 Days)
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 Sri Krishna Sweets Private Limited. All Rights Reserved. Pure Veg • FSSAI Lic. 10014042001625
+        </div>
+        <div style="display: flex; gap: 1.5rem;">
+          <span>🔒 256-Bit SSL Encrypted Payments (UPI, Cards, NetBanking, COD)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3 class="drawer-title">
+        <span>🛒</span> Your Sweet Cart
+      </h3>
+      <button type="button" class="drawer-close-btn" onclick="UI.closeCartDrawer();" aria-label="Close Cart">✕</button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="free-shipping-progress-wrap">
+      <div class="free-shipping-text" id="free-shipping-text">
+        🚚 Add ₹499 more for FREE Delivery!
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="free-shipping-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Item List -->
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Rendered dynamically by UI.renderCartDrawer -->
+    </div>
+
+    <!-- Drawer Footer / Summary -->
+    <div class="cart-drawer-footer">
+      <!-- Coupon Code Input -->
+      <div class="coupon-input-wrap">
+        <input type="text" class="coupon-input" id="coupon-code-input" placeholder="Promo code (e.g. KRISHNA20)" />
+        <button type="button" class="btn btn-outline btn-sm" id="apply-coupon-btn">Apply</button>
+      </div>
+
+      <div class="cart-breakdown-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">₹0</strong>
+      </div>
+      <div class="cart-breakdown-row" id="cart-discount-row" style="display: none; color: var(--color-veg);">
+        <span>Discount</span>
+        <strong id="cart-discount">- ₹0</strong>
+      </div>
+      <div class="cart-breakdown-row">
+        <span>Delivery Fee</span>
+        <strong id="cart-delivery">₹0</strong>
+      </div>
+      <div class="cart-breakdown-row total-row">
+        <span>Final Total</span>
+        <strong id="cart-grand-total">₹0</strong>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;" onclick="UI.openCheckoutModal();" id="drawer-checkout-btn">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="product-detail-modal" aria-label="Product Details">
+    <div class="modal-content-card">
+      <button type="button" class="modal-close-btn" onclick="UI.closeProductDetailModal();">✕</button>
+      <div id="modal-detail-body">
+        <!-- Rendered dynamically by UI.openProductDetailModal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Flow Modal -->
+  <div class="modal-backdrop" id="checkout-modal" aria-label="Checkout Flow">
+    <div class="modal-content-card checkout-modal-card">
+      <button type="button" class="modal-close-btn" onclick="UI.closeCheckoutModal();">✕</button>
+      <div style="padding: 1.5rem 2rem 0.5rem 2rem; border-bottom: 1px solid var(--color-border);">
+        <div class="section-tag" style="margin-bottom: 0.35rem;">Secure Checkout</div>
+        <h2 style="font-size: 1.6rem; color: var(--color-primary-dark);">Complete Your Order</h2>
+      </div>
+
+      <form id="checkout-form">
+        <div class="checkout-steps-grid">
+          <!-- Left Column: Shipping & Details -->
+          <div>
+            <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin-bottom: 0.85rem;">1. Customer & Shipping Details</h4>
+            
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" name="customerName" class="form-input" placeholder="e.g. Priya Sundaram" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Mobile Number *</label>
+                <input type="tel" name="mobileNumber" class="form-input" placeholder="10-digit mobile" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input type="email" name="email" class="form-input" placeholder="name@domain.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Delivery Address *</label>
+              <input type="text" name="deliveryAddress" class="form-input" placeholder="House/Flat No., Street Name, Area" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">City *</label>
+                <input type="text" name="city" class="form-input" placeholder="e.g. Chennai" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pincode *</label>
+                <input type="text" name="pincode" class="form-input" placeholder="6-digit pincode" maxlength="6" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Delivery Option</label>
+              <select name="deliverySpeed" class="form-input">
+                <option value="Standard Delivery (24-48 Hours)">Standard Temperature-Controlled Express (24-48 Hours)</option>
+                <option value="Same Day Express (Within City)">Same Day Express Delivery</option>
+                <option value="Scheduled Festival Delivery">Scheduled Festival Delivery</option>
+              </select>
+            </div>
+
+            <h4 style="font-size: 1rem; color: var(--color-primary-dark); margin: 1.5rem 0 0.85rem 0;">2. Payment Method</h4>
+            <div class="payment-options-grid">
+              <label class="payment-option-card selected">
+                <input type="radio" name="paymentMethod" value="UPI / Google Pay / PhonePe" checked />
+                <span>📱 UPI / QR Code</span>
+              </label>
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+                <span>💳 Cards</span>
+              </label>
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="Net Banking" />
+                <span>🏦 Net Banking</span>
+              </label>
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+                <span>💵 Pay on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <div>
+            <div id="checkout-order-summary">
+              <!-- Rendered by UI.renderCheckoutSummary -->
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1.5rem;" id="place-order-submit-btn">
+              🔒 Place Order Now
+            </button>
+            <div style="text-align: center; font-size: 0.75rem; color: var(--color-text-light); margin-top: 0.6rem;">
+              Guaranteed Freshness • 100% Secure Checkout
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Receipt & Tracking Modal -->
+  <div class="modal-backdrop" id="order-receipt-modal" aria-label="Order Confirmation">
+    <div class="modal-content-card receipt-card">
+      <button type="button" class="modal-close-btn" onclick="UI.closeOrderReceiptModal();">✕</button>
+      <div id="order-receipt-content">
+        <!-- Rendered dynamically by UI.openOrderReceiptModal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <div class="mobile-bottom-bar">
+    <a href="#hero" class="mobile-bottom-item active">
+      <span class="mobile-bottom-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="#catalog-section" class="mobile-bottom-item" onclick="App.scrollToCatalog();">
+      <span class="mobile-bottom-icon">🍬</span>
+      <span>Sweets</span>
+    </a>
+    <a href="#custom-box-section" class="mobile-bottom-item" onclick="App.scrollToCustomBox();">
+      <span class="mobile-bottom-icon">🎁</span>
+      <span>Custom Box</span>
+    </a>
+    <a href="javascript:void(0)" class="mobile-bottom-item" onclick="UI.openCartDrawer();">
+      <span class="mobile-bottom-icon">🛒</span>
+      <span>Cart (<span class="cart-badge-count">0</span>)</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
